@@ -1,0 +1,75 @@
+<ion-button (click)="irAHome()" class="home-button">
+  <ion-icon name="home"></ion-icon>
+</ion-button>
+
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mi Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Angular Material Card -->
+  <mat-card class="profile-card fade-in-up">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>account_circle</mat-icon>
+        Información del Perfil
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="profileForm">
+        <!-- Angular Material Form Field -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre de usuario</mat-label>
+          <input matInput [value]="usuario.nombre" readonly>
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <!-- Angular Material Form Field -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Correo electrónico</mat-label>
+          <input matInput 
+                 type="email" 
+                 formControlName="email"
+                 placeholder="Ingresa tu email">
+          <mat-icon matSuffix>email</mat-icon>
+          <mat-error *ngIf="profileForm.get('email')?.hasError('email')">
+            Ingresa un email válido
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Angular Material Form Field -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Fecha de registro</mat-label>
+          <input matInput [value]="usuario.fechaRegistro | date:'fullDate'" readonly>
+          <mat-icon matSuffix>calendar_today</mat-icon>
+        </mat-form-field>
+
+        <!-- Angular Material Card para estadísticas -->
+        <mat-card class="stats-card">
+          <mat-card-content>
+            <div class="stats-item">
+              <mat-icon color="primary">bookmark</mat-icon>
+              <div class="stats-text">
+                <h3>Reservas activas</h3>
+                <p class="stats-number">{{ reservasCount }}</p>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Angular Material Button -->
+        <button mat-raised-button 
+                color="primary" 
+                class="full-width update-button"
+                (click)="actualizarPerfil()"
+                [disabled]="profileForm.invalid">
+          <mat-icon>save</mat-icon>
+          Actualizar Perfil
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</ion-content>

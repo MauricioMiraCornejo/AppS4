@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>
+      Biblioteca Universitaria - Login
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>
+        <ion-icon name="library" slot="start"></ion-icon>
+        Acceso al Sistema
+      </mat-card-title>
+      <mat-card-subtitle>Ingresa tus credenciales</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <ion-item>
+        <ion-label position="floating">Username</ion-label>
+        <ion-input [(ngModel)]="username"></ion-input>
+      </ion-item>
+      
+      <ion-item>
+        <ion-label position="floating">Password</ion-label>
+        <ion-input [(ngModel)]="password" type="password"></ion-input>
+      </ion-item>
+
+      <button mat-raised-button 
+              color="primary" 
+              expand="block" 
+              (click)="login()"
+              class="full-width">
+        <mat-icon>login</mat-icon>
+        Iniciar Sesión
+      </button>
+
+      <button mat-stroked-button 
+              color="accent" 
+              expand="block" 
+              (click)="register()"
+              class="full-width">
+        <mat-icon>app_registration</mat-icon>
+        Registrarse
+      </button>
+
+      <div class="message">{{ message }}</div>
+    </mat-card-content>
+  </mat-card>
+</ion-content>

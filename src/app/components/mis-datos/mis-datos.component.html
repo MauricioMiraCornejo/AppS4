@@ -1,0 +1,47 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>
+      <ion-icon name="person-circle" slot="start"></ion-icon>
+      Mis Datos
+    </ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <ion-list>
+      <ion-item>
+        <ion-label>Nombre de usuario:</ion-label>
+        <ion-text>{{ usuario.nombre }}</ion-text>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Correo electrónico:</ion-label>
+        <ion-text>{{ usuario.email }}</ion-text>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Fecha de registro:</ion-label>
+        <ion-text>{{ usuario.fechaRegistro | date:'fullDate' }}</ion-text>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Reservas activas:</ion-label>
+        <ion-badge color="primary">{{ reservasCount }}</ion-badge>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" (click)="navegarAReserva()" color="primary">
+      <ion-icon name="calendar" slot="start"></ion-icon>
+      Reservar Horas
+    </ion-button>
+
+    <ion-button expand="block" (click)="navegarAMisReservas()" color="secondary">
+      <ion-icon name="list" slot="start"></ion-icon>
+      Mis Reservas
+    </ion-button>
+
+    <ion-button expand="block" (click)="cerrarSesion()" color="danger">
+      <ion-icon name="log-out" slot="start"></ion-icon>
+      Cerrar Sesión
+    </ion-button>
+  </ion-card-content>
+</ion-card>

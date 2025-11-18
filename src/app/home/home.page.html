@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Biblioteca Universitaria</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Bienvenido {{nombreUsuario}}</ion-card-title>
+      <ion-card-subtitle>Gestión de Perfil Profesional</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Segment para navegación entre componentes -->
+      <ion-segment [(ngModel)]="selectedSegment" (ionChange)="segmentChanged($event)">
+        <ion-segment-button value="mis-datos">
+          <ion-label>Mis Datos</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="experiencia-laboral">
+          <ion-label>Experiencia</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="certificaciones">
+          <ion-label>Certificaciones</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <!-- Mostrar componente según selección -->
+      <div *ngIf="showMisDatos()">
+        <app-mis-datos></app-mis-datos>
+      </div>
+
+      <div *ngIf="showExperienciaLaboral()">
+        <app-experiencia-laboral></app-experiencia-laboral>
+      </div>
+
+      <div *ngIf="showCertificaciones()">
+        <app-certificaciones></app-certificaciones>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

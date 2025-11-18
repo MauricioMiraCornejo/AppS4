@@ -1,0 +1,66 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>
+      <ion-icon name="business" slot="start"></ion-icon>
+      Experiencia Laboral
+    </ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <form [formGroup]="experienciaForm" (ngSubmit)="guardarExperiencia()">
+      <ion-item>
+        <ion-label position="stacked">Empresa *</ion-label>
+        <ion-input formControlName="empresa" placeholder="Nombre de la empresa"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Año de Inicio *</ion-label>
+        <ion-input type="number" formControlName="anoInicio" placeholder="Ej: 2020"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>¿Actualmente trabaja aquí?</ion-label>
+        <ion-toggle formControlName="actualmenteTrabaja" 
+                    (ionChange)="onTrabajaActualChange($event)"></ion-toggle>
+      </ion-item>
+
+      <ion-item *ngIf="!experienciaForm.get('actualmenteTrabaja')?.value">
+        <ion-label position="stacked">Año de Termino *</ion-label>
+        <ion-input type="number" formControlName="anoTermino" placeholder="Ej: 2023"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Cargo *</ion-label>
+        <ion-input formControlName="cargo" placeholder="Cargo desempeñado"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" [disabled]="!experienciaForm.valid">
+        <ion-icon name="add" slot="start"></ion-icon>
+        Agregar Experiencia
+      </ion-button>
+    </form>
+
+    <ion-list>
+      <ion-item-sliding *ngFor="let exp of experiencias; let i = index">
+        <ion-item>
+          <ion-label>
+            <h2>{{ exp.empresa }}</h2>
+            <p>{{ exp.cargo }}</p>
+            <p>{{ exp.anoInicio }} - {{ exp.actualmenteTrabaja ? 'Actual' : exp.anoTermino }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="eliminarExperiencia(i)">
+            <ion-icon name="trash" slot="icon-only"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+
+      <ion-item *ngIf="experiencias.length === 0">
+        <ion-label class="ion-text-center">
+          No hay experiencias laborales registradas
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-card-content>
+</ion-card>
